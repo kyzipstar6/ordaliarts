@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carta de presentación · César Gómez Torres</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f2f5f9;
+            font-family: 'Segoe UI', 'Roboto', system-ui, -apple-system, sans-serif;
+            color: #1e2b3c;
+            line-height: 1.6;
+            padding: 2rem 1rem;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+        }
+
+        .letter-card {
+            max-width: 850px;
+            width: 100%;
+            background: #ffffff;
+            border-radius: 24px;
+            box-shadow: 0 20px 40px rgba(0, 20, 30, 0.12), 0 8px 20px rgba(0, 0, 0, 0.06);
+            overflow: hidden;
+        }
+
+        .letter-header {
+            background: linear-gradient(135deg, #0b2a4f 0%, #1a4a7a 100%);
+            color: white;
+            padding: 2rem 2.5rem;
+        }
+
+        .letter-header h1 {
+            font-size: 1.9rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.4rem;
+        }
+
+        .letter-header .contact {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem 1.8rem;
+            font-size: 0.95rem;
+            opacity: 0.9;
+        }
+
+        .letter-body {
+            padding: 2.2rem 2.5rem 2.5rem;
+        }
+
+        .letter-date {
+            font-size: 0.92rem;
+            color: #5e6f84;
+            margin-bottom: 1.6rem;
+            text-align: right;
+        }
+
+        .letter-salutation {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: #0b2a4f;
+            margin-bottom: 1.2rem;
+        }
+
+        .letter-body p {
+            font-size: 1rem;
+            color: #2c3e50;
+            margin-bottom: 1.1rem;
+            text-align: justify;
+        }
+
+        .letter-body ul {
+            list-style: none;
+            padding-left: 0;
+            margin: 1rem 0 1.2rem 0;
+        }
+
+        .letter-body ul li {
+            font-size: 0.98rem;
+            padding-left: 1.5rem;
+            position: relative;
+            margin-bottom: 0.55rem;
+            color: #2c3e50;
+        }
+
+        .letter-body ul li::before {
+            content: "✓";
+            color: #1a4a7a;
+            font-weight: 700;
+            position: absolute;
+            left: 0;
+            font-size: 1rem;
+        }
+
+        .letter-highlight {
+            background: #eef5fc;
+            border-left: 4px solid #1a4a7a;
+            padding: 1rem 1.2rem;
+            border-radius: 0 14px 14px 0;
+            margin: 1.2rem 0;
+            font-size: 0.97rem;
+            color: #1e3b5a;
+        }
+
+        .letter-closing {
+            margin-top: 2rem;
+            font-size: 1rem;
+            color: #2c3e50;
+        }
+
+        .letter-signature {
+            margin-top: 1.8rem;
+            font-weight: 600;
+            font-size: 1.05rem;
+            color: #0b2a4f;
+        }
+
+        .letter-signature span {
+            display: block;
+            font-weight: 400;
+            font-size: 0.9rem;
+            color: #5e6f84;
+            margin-top: 0.2rem;
+        }
+
+        @media (max-width: 600px) {
+            .letter-header {
+                padding: 1.6rem 1.4rem;
+            }
+            .letter-header h1 {
+                font-size: 1.5rem;
+            }
+            .letter-body {
+                padding: 1.6rem 1.4rem 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="letter-card">
+        <header class="letter-header">
+            <h1>César Gómez Torres</h1>
+            <div class="contact">
+                <span>📍 C/ Uruguay 63, 08759</span>
+                <span>📞 674 09 12 30</span>
+                <span>✉️ cgomez7700@gmail.com</span>
+            </div>
+        </header>
+
+        <div class="letter-body">
+            <div class="letter-date">A 13 de diciembre de 2026</div>
+
+            <div class="letter-salutation">Estimado equipo de selección:</div>
+
+            <p>
+                Me dirijo a ustedes con gran interés en la vacante de <strong>desarrollador web</strong> 
+               . Aunque mi trayectoria profesional reciente se ha desarrollado 
+                en el ámbito de la logística y el transporte, mi verdadera pasión es la programación, 
+                y considero que mi perfil híbrido —con experiencia en desarrollo de aplicaciones, 
+                dominio de varios idiomas y una fuerte motivación por el aprendizaje continuo— encaja 
+                perfectamente con las necesidades de su equipo.
+            </p>
+
+            <p>
+                A lo largo de más de un año he desarrollado de forma autónoma numerosos proyectos 
+                en <strong>Java y JavaFX</strong>: editores de vídeo e imágenes, reproductores multimedia, 
+                generadores de gráficos, editores de código y simuladores. Estos proyectos me han 
+                permitido afianzar conceptos de programación orientada a objetos, arquitectura de software 
+                y diseño de interfaces. Además, tengo experiencia práctica con <strong>HTML, CSS y 
+                JavaScript</strong>, tecnologías con las que he construido sitios web y aplicaciones 
+                interactivas, como el portafolio que pueden consultar en en mi repositorio github (https://github.com/kyzipstar6/), 
+		donde se puede constatar mi perfil como programador, interesado en las simulaciones científicas 
+		y acopio de informacion real..
+            </p>
+
+            <div class="letter-highlight">
+                <strong>Mi compromiso con esta posición es total:</strong> estoy dispuesto a cursar el 
+                Ciclo Formativo de Grado Superior en Desarrollo de Aplicaciones Web (DAW) mientras 
+                desempeño mis funciones, de modo que mi formación académica y mi aportación profesional 
+                se refuercen mutuamente desde el primer día.
+            </div>
+
+            <p>Considero que puedo aportar valor inmediato a su equipo por las siguientes razones:</p>
+
+            <ul>
+                <li>
+                    <strong>Base sólida en programación:</strong> más de un año creando aplicaciones 
+                    completas en Java/JavaFX, con especial atención a la calidad del código y la 
+                    experiencia de usuario.
+                </li>
+                <li>
+                    <strong>Conocimientos de desarrollo web:</strong> manejo de HTML, CSS y JavaScript 
+                    para construir interfaces funcionales, responsivas y accesibles.
+                </li>
+                <li>
+                    <strong>Versatilidad lingüística:</strong> español nativo, alemán C1 certificado e 
+                    inglés fluido, lo que facilita la comunicación en equipos internacionales y la 
+                    documentación técnica multilingüe.
+                </li>
+                <li>
+                    <strong>Capacidad de adaptación y autonomía:</strong> acostumbrado a entornos 
+                    multiculturales, ritmos exigentes y aprendizaje autónomo orientado a resultados.
+                </li>
+                <li>
+                    <strong>Actitud de crecimiento:</strong> mi motivación por la formación continua 
+                    me lleva a estudiar DAW en paralelo, garantizando una actualización constante 
+                    en las tecnologías web más demandadas.
+                </li>
+            </ul>
+
+            <p>
+                Quedo a su entera disposición para ampliar cualquier información o mantener una 
+                entrevista personal, donde poder demostrar con detalle tanto mis habilidades técnicas 
+                como mi ilusión por formar parte de su proyecto. Agradezco de antemano la atención 
+                prestada y quedo a la espera de su respuesta.
+            </p>
+
+            <div class="letter-closing">Reciban un cordial saludo,</div>
+
+            <div class="letter-signature">
+                César Gómez Torres
+                <span>674 09 12 30 · cgomez7700@gmail.com</span>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

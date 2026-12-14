@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>César Gómez Torres · CV</title>
+    <style>
+        /* --- RESET & BASE --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f2f5f9;
+            font-family: 'Segoe UI', 'Roboto', system-ui, -apple-system, sans-serif;
+            color: #1e2b3c;
+            line-height: 1.5;
+            padding: 2rem 1rem;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+        }
+
+        /* --- TARJETA PRINCIPAL --- */
+        .cv-card {
+            max-width: 1050px;
+            width: 100%;
+            background: #ffffff;
+            border-radius: 24px;
+            box-shadow: 0 20px 40px rgba(0, 20, 30, 0.12), 0 8px 20px rgba(0, 0, 0, 0.06);
+            overflow: hidden;
+            transition: all 0.2s ease;
+        }
+
+        /* --- CABECERA --- */
+        .cv-header {
+            background: linear-gradient(135deg, #0b2a4f 0%, #1a4a7a 100%);
+            color: white;
+            padding: 2.2rem 2.5rem;
+        }
+
+        .cv-header h1 {
+            font-size: 2.8rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+            margin-bottom: 0.6rem;
+            word-break: break-word;
+        }
+
+        .cv-header .contact {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem 2rem;
+            font-size: 1rem;
+            opacity: 0.9;
+            margin-top: 0.5rem;
+        }
+
+        .cv-header .contact span {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .cv-header .contact i {
+            font-style: normal;
+            font-weight: 300;
+            opacity: 0.8;
+        }
+
+        /* --- CONTENIDO PRINCIPAL (dos columnas) --- */
+        .cv-main {
+            display: grid;
+            grid-template-columns: 1fr 2.1fr;
+            gap: 0;
+        }
+
+        /* columna izquierda */
+        .cv-sidebar {
+            background: #f9fcff;
+            padding: 2rem 1.8rem;
+            border-right: 1px solid #e1e9f2;
+        }
+
+        /* columna derecha */
+        .cv-content {
+            padding: 2rem 2.2rem;
+        }
+
+        /* --- ESTILOS GENERALES DE SECCIONES --- */
+        .section {
+            margin-bottom: 2rem;
+        }
+
+        .section:last-child {
+            margin-bottom: 0;
+        }
+
+        .section-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: #1a4a7a;
+            border-bottom: 2px solid #cbdae9;
+            padding-bottom: 0.4rem;
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .section-title::before {
+            content: "▍";
+            font-weight: 700;
+            color: #1a4a7a;
+            font-size: 1.1rem;
+        }
+
+        /* --- OBJETIVO --- */
+        .objective p {
+            font-size: 1rem;
+            color: #2c3e50;
+            background: #eef5fc;
+            padding: 1rem 1.2rem;
+            border-radius: 14px;
+            border-left: 4px solid #1a4a7a;
+            font-style: normal;
+            line-height: 1.6;
+        }
+
+        /* --- EXPERIENCIA --- */
+        .job {
+            margin-bottom: 1.5rem;
+        }
+
+        .job:last-child {
+            margin-bottom: 0;
+        }
+
+        .job-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 0.3rem 1rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .job-title {
+            font-weight: 700;
+            font-size: 1.05rem;
+            color: #0b2a4f;
+        }
+
+        .job-company {
+            font-weight: 600;
+            color: #1e5a9b;
+            font-size: 0.98rem;
+        }
+
+        .job-date {
+            font-size: 0.85rem;
+            color: #5e6f84;
+            font-weight: 400;
+            background: #e9f0f8;
+            padding: 0.15rem 0.7rem;
+            border-radius: 20px;
+            white-space: nowrap;
+        }
+
+        .job-location {
+            font-size: 0.9rem;
+            color: #516b85;
+            margin-bottom: 0.4rem;
+            font-weight: 400;
+        }
+
+        .job ul {
+            list-style: none;
+            padding-left: 0;
+            margin-top: 0.4rem;
+        }
+
+        .job li {
+            font-size: 0.94rem;
+            padding-left: 1.3rem;
+            position: relative;
+            margin-bottom: 0.35rem;
+            color: #2c3e50;
+        }
+
+        .job li::before {
+            content: "•";
+            color: #1a4a7a;
+            font-weight: 700;
+            position: absolute;
+            left: 0.1rem;
+            font-size: 1.1rem;
+        }
+
+        /* --- FORMACIÓN --- */
+        .edu-item {
+            margin-bottom: 1.2rem;
+        }
+
+        .edu-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .edu-title {
+            font-weight: 700;
+            font-size: 0.98rem;
+            color: #0b2a4f;
+            margin-bottom: 0.1rem;
+        }
+
+        .edu-place {
+            font-size: 0.9rem;
+            color: #1e5a9b;
+            font-weight: 500;
+        }
+
+        .edu-desc {
+            font-size: 0.9rem;
+            color: #3e5a76;
+            margin-top: 0.2rem;
+            padding-left: 0.1rem;
+        }
+
+        .edu-desc ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .edu-desc li {
+            font-size: 0.9rem;
+            padding-left: 1.1rem;
+            position: relative;
+            margin-bottom: 0.15rem;
+        }
+
+        .edu-desc li::before {
+            content: "–";
+            color: #5e7fa0;
+            position: absolute;
+            left: 0;
+        }
+
+        /* --- HABILIDADES Y LENGUAS --- */
+        .skills-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem 0.8rem;
+            list-style: none;
+            padding: 0;
+        }
+
+        .skills-list li {
+            background: #e3eef9;
+            color: #103a5e;
+            font-weight: 500;
+            font-size: 0.88rem;
+            padding: 0.3rem 1rem;
+            border-radius: 30px;
+            border: 1px solid #c8d9eb;
+            letter-spacing: 0.01em;
+        }
+
+        /* --- INFORMACIÓN ADICIONAL --- */
+        .extra-text {
+            font-size: 0.92rem;
+            color: #2c3e50;
+            margin-bottom: 0.7rem;
+        }
+
+        .extra-text a {
+            color: #1a4a7a;
+            font-weight: 500;
+            text-decoration: none;
+            border-bottom: 1px dotted #1a4a7a;
+            word-break: break-all;
+        }
+
+        .extra-text a:hover {
+            color: #0b2a4f;
+            border-bottom-style: solid;
+        }
+
+        .extra-list {
+            list-style: none;
+            padding: 0;
+            margin-top: 0.5rem;
+        }
+
+        .extra-list li {
+            font-size: 0.92rem;
+            padding-left: 1.3rem;
+            position: relative;
+            margin-bottom: 0.4rem;
+            color: #2c3e50;
+        }
+
+        .extra-list li::before {
+            content: "▹";
+            color: #1a4a7a;
+            position: absolute;
+            left: 0.1rem;
+            font-weight: 700;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 800px) {
+            .cv-main {
+                grid-template-columns: 1fr;
+            }
+
+            .cv-sidebar {
+                border-right: none;
+                border-bottom: 1px solid #e1e9f2;
+            }
+
+            .cv-header {
+                padding: 1.8rem 1.8rem;
+            }
+
+            .cv-header h1 {
+                font-size: 2.2rem;
+            }
+
+            .cv-content {
+                padding: 1.8rem;
+            }
+
+            .cv-sidebar {
+                padding: 1.8rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 0.8rem;
+            }
+
+            .cv-header h1 {
+                font-size: 1.9rem;
+            }
+
+            .cv-header .contact {
+                flex-direction: column;
+                gap: 0.4rem;
+            }
+
+            .job-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .job-date {
+                margin-top: 0.2rem;
+            }
+        }
+
+        /* Pequeño ajuste para el enlace de portafolio */
+        .portfolio-link {
+            display: inline-block;
+            margin-top: 0.2rem;
+            background: #eef5fc;
+            padding: 0.4rem 1rem;
+            border-radius: 30px;
+            font-size: 0.88rem;
+            border: 1px solid #bbd2e9;
+        }
+
+        .portfolio-link a {
+            border-bottom: none;
+            font-weight: 600;
+        }
+
+        .portfolio-link a:hover {
+            border-bottom: none;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="cv-card">
+        <!-- CABECERA -->
+        <header class="cv-header">
+            <h1>CÉSAR GÓMEZ TORRES</h1>
+            <div class="contact">
+                <span>📍 C/ Uruguay 63, 08759</span>
+                <span>📞 674 09 12 30</span>
+                <span>✉️ cgomez7700@gmail.com</span>
+            </div>
+        </header>
+
+        <!-- CUERPO PRINCIPAL: dos columnas -->
+        <div class="cv-main">
+            <!-- COLUMNA IZQUIERDA: objetivo, formación, habilidades, info adicional -->
+            <aside class="cv-sidebar">
+                <!-- OBJETIVO -->
+                <section class="section objective">
+                    <h2 class="section-title">Objetivo</h2>
+                    <p>
+                        Profesional motivado en busca de oportunidades en la enseñanza o programación. 
+                        Destacado por la versatilidad en idiomas y sólidas habilidades de traducción. 
+                        Enfocado en los objetivos, con compromiso hacia la excelencia y capacidad de 
+                        adaptación en entornos de interacción pública.
+                    </p>
+                </section>
+
+                <!-- FORMACIÓN -->
+                <section class="section">
+                    <h2 class="section-title">Formación</h2>
+                    <div class="edu-item">
+                        <div class="edu-title">Certificación en Alemán C1 para profesores</div>
+                        <div class="edu-place">Nivel Oficial Marco Común Europeo</div>
+                        <div class="edu-desc">Barcelona, Cataluña</div>
+                    </div>
+                    <div class="edu-item">
+                        <div class="edu-title">Centro de Estudios Aeronáuticos</div>
+                        <div class="edu-place">Barcelona, Cataluña</div>
+                        <div class="edu-desc">
+                            <ul>
+                                <li>Curso de Profesional Cualificado en Aeropuertos y Handling.</li>
+                                <li>Formación en normativa aérea, seguridad, check-in, embarque, rampa y primeros auxilios.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="edu-item">
+                        <div class="edu-title">Institut Pompeu Fabra</div>
+                        <div class="edu-place">Martorell, Cataluña</div>
+                        <div class="edu-desc">
+                            <ul>
+                                <li>Bachillerato Científico (Nota promedio: 7).</li>
+                                <li>Superada la prueba de acceso a la universidad.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- HABILIDADES Y LENGUAS -->
+                <section class="section">
+                    <h2 class="section-title">Habilidades y lenguas</h2>
+                    <ul class="skills-list">
+                        <li>Comunicación multilingüe: español, alemán e inglés</li>
+                        <li>Traducción e interpretación</li>
+                        <li>Trabajo en equipo</li>
+                        <li>Autonomía y orientación a resultados</li>
+                    </ul>
+                </section>
+
+                <!-- INFORMACIÓN ADICIONAL -->
+                <section class="section">
+                    <h2 class="section-title">Información adicional</h2>
+                    <div class="extra-text">
+                        Experiencia probada de más de un año en programación con Java. Creado aplicaciones como editor de video, 
+                        reproductor media, editor de imágenes, generador de gráficos, editores de código o simuladores. 
+                        Solo, por medio de IA o mixto. Probada experiencia con CSS, JavaScript y HTML.
+                    </div>
+                    <div class="portfolio-link">
+                        🔗 <a href="https://kyzipstar6.github.io/ordaliarts/cesgomez.html" target="_blank" rel="noopener noreferrer">
+                            Ver portafolio de proyectos
+                        </a>
+                    </div>
+                    <ul class="extra-list">
+                        <li>Gusto por el aprendizaje autónomo y dirección de proyectos.</li>
+                        <li>Experiencia en adaptarse a entornos multiculturales e internacionales.</li>
+                    </ul>
+                </section>
+            </aside>
+
+            <!-- COLUMNA DERECHA: experiencia laboral -->
+            <main class="cv-content">
+                <section class="section">
+                    <h2 class="section-title">Experiencia</h2>
+
+                    <!-- Cabify -->
+                    <div class="job">
+                        <div class="job-header">
+                            <span class="job-title">Conductor profesional de plataforma</span>
+                            <span class="job-date">11/2024 – 12/2026</span>
+                        </div>
+                        <div class="job-company">Cabify · España</div>
+                        <ul>
+                            <li>Transporte seguro y puntual de pasajeros en zonas urbanas y metropolitanas.</li>
+                            <li>Atención al cliente con enfoque cordial y resolutivo, manteniendo alta calificación en la app.</li>
+                            <li>Uso eficaz de herramientas digitales para planificación de rutas y gestión de solicitudes.</li>
+                            <li>Adaptación a horarios flexibles y situaciones imprevistas en carretera.</li>
+                        </ul>
+                    </div>
+
+                    <!-- TTI Deutschland -->
+                    <div class="job">
+                        <div class="job-header">
+                            <span class="job-title">Mozo de almacén / Conductor de toro</span>
+                            <span class="job-date">06/2024 – 07/2024</span>
+                        </div>
+                        <div class="job-company">TTI Deutschland · Alemania</div>
+                        <ul>
+                            <li>Gestor de logística e inventario en almacén.</li>
+                            <li>Operación de carretillas elevadoras de forma segura y eficaz.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Wolt Logistics -->
+                    <div class="job">
+                        <div class="job-header">
+                            <span class="job-title">Atención al cliente / Repartidor</span>
+                            <span class="job-date">10/2023 – 05/2024</span>
+                        </div>
+                        <div class="job-company">Wolt Logistics GmbH · Alemania</div>
+                        <ul>
+                            <li>Entrega puntual de pedidos con atención amable al cliente.</li>
+                            <li>Adaptación a entornos urbanos dinámicos de logística.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Fairline Consulting -->
+                    <div class="job">
+                        <div class="job-header">
+                            <span class="job-title">Empleado de servicio en aeropuerto</span>
+                            <span class="job-date">04/2023 – 08/2023</span>
+                        </div>
+                        <div class="job-company">Fairline Consulting GmbH · Alemania</div>
+                        <ul>
+                            <li>Asistencia a pasajeros en procesos de check-in y embarque.</li>
+                            <li>Trabajo en entornos de ritmo rápido y multicultural.</li>
+                        </ul>
+                    </div>
+                </section>
+            </main>
+        </div>
+        <!-- fin cv-main -->
+    </div>
+    <!-- fin cv-card -->
+</body>
+</html>
